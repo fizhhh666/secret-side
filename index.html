@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SECRET SIDE VIP-VVIP STORE</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      font-family: 'Share Tech Mono', monospace;
+      background: #000;
+      color: #E902FF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      background-image: linear-gradient(to bottom, #000000, #001a00);
+      animation: matrixScroll 30s linear infinite;
+    }
+
+    @keyframes matrixScroll {
+      from { background-position: 0 0; }
+      to { background-position: 0 1000px; }
+    }
+
+    h1 {
+      color: #00ffcc;
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .thumbnail {
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #E902FF;
+      margin: 20px 0;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 350px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background: rgba(0, 30, 0, 0.6);
+      border: 1px solid #E902FF;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 0 15px #600169;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+      background: rgba(0, 50, 0, 0.7);
+      transform: scale(1.03);
+    }
+
+    .product-title {
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #00ffcc;
+    }
+
+    .price {
+      font-size: 0.95em;
+      margin: 6px 0;
+      color: #66ffcc;
+    }
+
+    .product-detail {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.85em;
+      color: #99ffcc;
+      white-space: pre-line;
+    }
+
+    button {
+      background-color: #E902FF;
+      color: black;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-family: inherit;
+      box-shadow: 0 0 10px #E902FF;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    hr {
+      width: 80%;
+      border: none;
+      height: 1px;
+      background-color: #600169;
+      margin: 30px 0;
+    }
+
+    .note {
+      color: #ccc;
+      font-size: 0.9em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Secret Side Payment</h1>
+  <img src="https://files.catbox.moe/ir9ofm.jpg" class="thumbnail" />
+
+  <!-- QRIS & DUKUNGAN -->
+  <div class="section">
+    <button onclick="window.open('https://files.catbox.moe/mg11or.jpg', '_blank')">QRIS</button>
+    <button onclick="event.preventDefault()">DANA: 085165693291</button>
+    <button onclick="event.preventDefault()">GOPAY: 085165693291</button>
+    <button onclick="window.open('https://t.me/admsecretsbot?text=Halo%20admin,%20saya%20mau%20mengirim%20bukti%20pembayaran', '_blank')">CONTACT</button>
+  </div>
+  <div class="note">Atas Nama: <strong>Hafiz</strong></div>
+  <div class="note">Kirim Bukti Pembayaran Di CONTACT</div>
+  <hr />
+
+  <!-- Produk Section -->
+  <div class="section">
+
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">MASTER BOT KEYWORD</div>
+      <div class="price">Rp100.000</div>
+      <div class="product-detail">
+Benefit:
+AKSES KE SEMUA GC, CH,  MEDIA 18+ PERMANENT ( APK MOD TELE DLL ) 
+      </div>
+    </div>
+
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">VVIP ALL IN ONE</div>
+      <div class="price">Rp50.000</div>
+      <div class="product-detail">
+Benefit:
+- VIRAL 
+- LOKAL
+- BARAT
+- ASIA
+- OME TV
+- LIVE SHOW
+- HENTAI
+- ONLYFANS
+- JAV
+- ZIP FILE
+      </div>
+    </div>
+
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">VIP BOCILE BY TOKEN</div>
+      <div class="price">Rp45.000</div>
+      <div class="product-detail">
+Benefit:
+MASTER BOT PERMANEN
+CH TOKEN UNLIMITIDE 
+MEDIA 6000+
+      </div>
+    </div>
+
+    <div class="product-card" onclick="toggleDetail(this)">
+      <div class="product-title">VIP CH </div>
+      <div class="price">Mulai Dari Rp15.000-Rp.35.000</div>
+      <div class="product-detail">
+📂 3CH 15K
+📂 5CH 20k
+📂 10CH 35k
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleDetail(card) {
+      const detail = card.querySelector('.product-detail');
+      detail.style.display = detail.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+</body>
+</html>
