@@ -6,7 +6,6 @@
   <title>SECRET SIDE VIP-VVIP STORE</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
-
     body {
       margin: 0;
       padding: 30px 15px;
@@ -20,170 +19,103 @@
       background-image: linear-gradient(to bottom, #000000, #001a00);
       animation: matrixScroll 30s linear infinite;
     }
-
-    @keyframes matrixScroll {
-      from { background-position: 0 0; }
-      to { background-position: 0 1000px; }
-    }
-
-    h1 {
-      color: #00ffcc;
-      text-align: center;
-      font-size: 2.5em;
-      margin-bottom: 10px;
-    }
-
-    .thumbnail {
-      width: 160px;
-      height: 160px;
-      border-radius: 12px;
-      box-shadow: 0 0 20px #E902FF;
-      margin: 20px 0;
-    }
-
-    .section {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-      max-width: 350px;
-      margin-bottom: 40px;
-    }
-
-    .product-card {
-      background: rgba(0, 30, 0, 0.6);
-      border: 1px solid #E902FF;
-      border-radius: 12px;
-      padding: 15px;
-      box-shadow: 0 0 15px #600169;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .product-card:hover {
-      background: rgba(0, 50, 0, 0.7);
-      transform: scale(1.03);
-    }
-
-    .product-title {
-      font-size: 1.1em;
-      font-weight: bold;
-      color: #00ffcc;
-    }
-
-    .price {
-      font-size: 0.95em;
-      margin: 6px 0;
-      color: #66ffcc;
-    }
-
-    .product-detail {
-      display: none;
-      margin-top: 8px;
-      font-size: 0.85em;
-      color: #99ffcc;
-      white-space: pre-line;
-    }
-
-    button {
-      background-color: #E902FF;
-      color: black;
-      border: none;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: bold;
-      font-family: inherit;
-      box-shadow: 0 0 10px #E902FF;
-      cursor: pointer;
-      transition: all 0.2s ease-in-out;
-    }
-
-    button:hover {
-      transform: scale(1.05);
-    }
-
-    hr {
-      width: 80%;
-      border: none;
-      height: 1px;
-      background-color: #600169;
-      margin: 30px 0;
-    }
-
-    .note {
-      color: #ccc;
-      font-size: 0.9em;
-      text-align: center;
-    }
+    @keyframes matrixScroll { from { background-position: 0 0; } to { background-position: 0 1000px; } }
+    h1 { color: #00ffcc; text-align: center; font-size: 2.5em; margin-bottom: 10px; }
+    .thumbnail { width: 160px; height: 160px; border-radius: 12px; box-shadow: 0 0 20px #E902FF; margin: 20px 0; }
+    .section { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 350px; margin-bottom: 40px; }
+    .product-card { background: rgba(0, 30, 0, 0.6); border: 1px solid #E902FF; border-radius: 12px; padding: 15px; box-shadow: 0 0 15px #600169; cursor: pointer; transition: all 0.3s ease; }
+    .product-card:hover { background: rgba(0, 50, 0, 0.7); transform: scale(1.03); }
+    .product-title { font-size: 1.1em; font-weight: bold; color: #00ffcc; }
+    .price { font-size: 0.95em; margin: 6px 0; color: #66ffcc; }
+    .product-detail { display: none; margin-top: 8px; font-size: 0.85em; color: #99ffcc; white-space: pre-line; }
+    button { background-color: #E902FF; color: black; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-family: inherit; box-shadow: 0 0 10px #E902FF; cursor: pointer; transition: all 0.2s ease-in-out; }
+    button:hover { transform: scale(1.05); }
+    hr { width: 80%; border: none; height: 1px; background-color: #600169; margin: 30px 0; }
+    .note { color: #ccc; font-size: 0.9em; text-align: center; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #E902FF; background: rgba(0,0,0,0.5); color: #fff; font-family: inherit; }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-
   <h1>Secret Side Payment</h1>
   <img src="https://files.catbox.moe/ir9ofm.jpg" class="thumbnail" />
 
-  <!-- QRIS & DUKUNGAN -->
+  <!-- Form Order -->
   <div class="section">
-    <button onclick="window.open('https://files.catbox.moe/mg11or.jpg', '_blank')">QRIS</button>
-    <button onclick="event.preventDefault()">DANA: 085165693291</button>
-    <button onclick="event.preventDefault()">GOPAY: 085165693291</button>
-    <button onclick="window.open('https://t.me/admsecretsbot?text=Halo%20admin,%20saya%20mau%20mengirim%20bukti%20pembayaran', '_blank')">CONTACT</button>
+    <form id="orderForm">
+      <input type="text" id="nama" placeholder="Nama Lengkap" required>
+      <input type="text" id="telegram" placeholder="Username Telegram" required>
+
+      <select id="produk" required>
+        <option value="">-- Pilih Produk --</option>
+        <option value="MASTER BOT KEYWORD" data-harga="100000">MASTER BOT KEYWORD (Rp100.000)</option>
+        <option value="VVIP ALL IN ONE" data-harga="50000">VVIP ALL IN ONE (Rp50.000)</option>
+        <option value="VIP BOCILE BY TOKEN" data-harga="45000">VIP BOCILE BY TOKEN (Rp45.000)</option>
+        <option value="VIP CH" data-harga="15000">VIP CH (Rp15.000 - Rp35.000)</option>
+      </select>
+
+      <input type="number" id="jumlah" placeholder="Jumlah" required>
+      <div id="totalHarga" style="color:#66ffcc; font-weight:bold; margin:5px 0;"></div>
+
+      <textarea id="catatan" placeholder="Catatan (opsional)"></textarea>
+
+      <!-- metode pembayaran -->
+      <select id="metode" required>
+        <option value="">-- Pilih Metode Pembayaran --</option>
+        <option value="QRIS">QRIS</option>
+        <option value="DANA">DANA</option>
+        <option value="GoPay">GoPay</option>
+      </select>
+      <div id="paymentInfo" style="margin:10px 0; font-size:0.9em; color:#66ffcc;"></div>
+
+      <input type="file" id="bukti" accept="image/*" required>
+      <button type="submit">Kirim Order</button>
+    </form>
   </div>
+
   <div class="note">Atas Nama: <strong>Hafiz</strong></div>
-  <div class="note">Kirim Bukti Pembayaran Di CONTACT</div>
+  <div class="note"><strong>Jika Sudah Transfer Upload Bukti Screnshoot</strong></div>
   <hr />
 
   <!-- Produk Section -->
   <div class="section">
-
     <div class="product-card" onclick="toggleDetail(this)">
       <div class="product-title">MASTER BOT KEYWORD</div>
       <div class="price">Rp100.000</div>
-      <div class="product-detail">
-Benefit:
-AKSES KE SEMUA GC, CH,  MEDIA 18+ PERMANENT ( APK MOD TELE DLL ) 
-      </div>
+      <div class="product-detail">Benefit:
+      AKSES KE SEMUA GC, CH, MEDIA 18+ PERMANENT</div>
     </div>
-
     <div class="product-card" onclick="toggleDetail(this)">
       <div class="product-title">VVIP ALL IN ONE</div>
       <div class="price">Rp50.000</div>
-      <div class="product-detail">
-Benefit:
-- VIRAL 
-- LOKAL
-- BARAT
-- ASIA
-- OME TV
-- LIVE SHOW
-- HENTAI
-- ONLYFANS
-- JAV
-- ZIP FILE
-      </div>
+      <div class="product-detail">Benefit:
+      - VIRAL
+      - LOKAL
+      - BARAT
+      - ASIA
+      - OME TV
+      - LIVE SHOW
+      - HENTAI
+      - ONLYFANS
+      - JAV
+      - ZIP FILE</div>
     </div>
-
     <div class="product-card" onclick="toggleDetail(this)">
       <div class="product-title">VIP BOCILE BY TOKEN</div>
       <div class="price">Rp45.000</div>
-      <div class="product-detail">
-Benefit:
-MASTER BOT PERMANEN
-CH TOKEN UNLIMITIDE 
-MEDIA 6000+
-      </div>
+      <div class="product-detail">Benefit:
+      MASTER BOT PERMANEN
+      CH TOKEN UNLIMITED
+      MEDIA 6000+</div>
     </div>
-
     <div class="product-card" onclick="toggleDetail(this)">
-      <div class="product-title">VIP CH </div>
-      <div class="price">Mulai Dari Rp15.000-Rp.35.000</div>
+      <div class="product-title">VIP CH</div>
+      <div class="price">Rp15.000 - Rp35.000</div>
       <div class="product-detail">
-📂 3CH 15K
-📂 5CH 20k
-📂 10CH 35k
-      </div>
+      📂 3CH 15K
+      📂 5CH 20k
+      📂 10CH 35k</div>
     </div>
-
   </div>
 
   <script>
@@ -191,7 +123,84 @@ MEDIA 6000+
       const detail = card.querySelector('.product-detail');
       detail.style.display = detail.style.display === 'block' ? 'none' : 'block';
     }
-  </script>
 
+    const telegramAdmin = "admsecretsbot"; // username telegram admin
+
+    // hitung total harga otomatis
+    function updateTotal() {
+      const produkSelect = document.getElementById("produk");
+      const harga = parseInt(produkSelect.selectedOptions[0]?.dataset.harga || 0);
+      const jumlah = parseInt(document.getElementById("jumlah").value || 0);
+      const total = harga * jumlah;
+      document.getElementById("totalHarga").innerText = total > 0 ? `Total: Rp${total.toLocaleString("id-ID")}` : "";
+      return total;
+    }
+
+    document.getElementById("produk").addEventListener("change", updateTotal);
+    document.getElementById("jumlah").addEventListener("input", updateTotal);
+
+    // tampilkan info pembayaran
+    document.getElementById("metode").addEventListener("change", function() {
+      let method = this.value;
+      let info = "";
+      if (method === "QRIS") {
+        info = `Scan QRIS berikut:<br><img src="https://files.catbox.moe/mg11or.jpg" style="width:150px; margin-top:5px;">`;
+      } else if (method === "DANA") {
+        info = `Transfer ke DANA: <b>085165693291</b>`;
+      } else if (method === "GoPay") {
+        info = `Transfer ke GoPay: <b>085165693291</b>`;
+      }
+      document.getElementById("paymentInfo").innerHTML = info;
+    });
+
+    // submit order
+    document.getElementById("orderForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const idOrder = "ORD-" + Date.now();
+      const nama = document.getElementById("nama").value;
+      const telegram = document.getElementById("telegram").value;
+      const produk = document.getElementById("produk").value;
+      const jumlah = document.getElementById("jumlah").value;
+      const catatan = document.getElementById("catatan").value;
+      const metode = document.getElementById("metode").value;
+      const totalHarga = updateTotal();
+      const file = document.getElementById("bukti").files[0];
+
+      // Upload bukti ke telegra.ph
+      const formData = new FormData();
+      formData.append("file", file);
+      let uploadUrl = "";
+      try {
+        const res = await fetch("https://telegra.ph/upload", { method: "POST", body: formData });
+        const data = await res.json();
+        if (data[0] && data[0].src) uploadUrl = "https://telegra.ph" + data[0].src;
+      } catch (err) {
+        alert("Gagal upload bukti, coba lagi.");
+        return;
+      }
+
+      // Generate PDF Invoice
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(16);
+      doc.text("INVOICE PEMBELIAN", 70, 20);
+      doc.setFontSize(12);
+      doc.text(`ID Order: ${idOrder}`, 20, 40);
+      doc.text(`Nama: ${nama}`, 20, 50);
+      doc.text(`Telegram: @${telegram}`, 20, 60);
+      doc.text(`Produk: ${produk}`, 20, 70);
+      doc.text(`Jumlah: ${jumlah}`, 20, 80);
+      doc.text(`Total: Rp${totalHarga.toLocaleString("id-ID")}`, 20, 90);
+      doc.text(`Catatan: ${catatan}`, 20, 100);
+      doc.text(`Metode: ${metode}`, 20, 110);
+      doc.text(`Bukti: ${uploadUrl}`, 20, 120);
+      doc.save(`${idOrder}.pdf`);
+
+      // Redirect ke Telegram admin
+      const pesan = `Halo Admin, saya ingin order:%0A🧾 ID Order: ${idOrder}%0A👤 Nama: ${nama}%0A📱 Telegram: @${telegram}%0A📦 Produk: ${produk}%0A🔢 Jumlah: ${jumlah}%0A💰 Total: Rp${totalHarga.toLocaleString("id-ID")}%0A📝 Catatan: ${catatan}%0A💳 Metode: ${metode}%0A✅ Bukti: ${uploadUrl}`;
+      window.open(`https://t.me/${telegramAdmin}?text=${pesan}`, "_blank");
+    });
+  </script>
 </body>
-</html>
+          </html>
+  
