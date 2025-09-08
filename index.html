@@ -68,13 +68,11 @@
       </select>
       <div id="paymentInfo" style="margin:10px 0; font-size:0.9em; color:#66ffcc;"></div>
 
-      <input type="file" id="bukti" accept="image/*" required>
       <button type="submit">Kirim Order</button>
     </form>
   </div>
 
   <div class="note">Atas Nama: <strong>Hafiz</strong></div>
-  <div class="note"><strong>Jika Sudah Transfer Upload Bukti Screnshoot</strong></div>
   <hr />
 
   <!-- Produk Section -->
@@ -164,20 +162,6 @@
       const catatan = document.getElementById("catatan").value;
       const metode = document.getElementById("metode").value;
       const totalHarga = updateTotal();
-      const file = document.getElementById("bukti").files[0];
-
-      // Upload bukti ke telegra.ph
-      const formData = new FormData();
-      formData.append("file", file);
-      let uploadUrl = "";
-      try {
-        const res = await fetch("https://telegra.ph/upload", { method: "POST", body: formData });
-        const data = await res.json();
-        if (data[0] && data[0].src) uploadUrl = "https://telegra.ph" + data[0].src;
-      } catch (err) {
-        alert("Gagal upload bukti, coba lagi.");
-        return;
-      }
 
       // Generate PDF Invoice
       const { jsPDF } = window.jspdf;
@@ -193,14 +177,12 @@
       doc.text(`Total: Rp${totalHarga.toLocaleString("id-ID")}`, 20, 90);
       doc.text(`Catatan: ${catatan}`, 20, 100);
       doc.text(`Metode: ${metode}`, 20, 110);
-      doc.text(`Bukti: ${uploadUrl}`, 20, 120);
       doc.save(`${idOrder}.pdf`);
 
       // Redirect ke Telegram admin
-      const pesan = `Halo Admin, saya ingin order:%0A🧾 ID Order: ${idOrder}%0A👤 Nama: ${nama}%0A📱 Telegram: @${telegram}%0A📦 Produk: ${produk}%0A🔢 Jumlah: ${jumlah}%0A💰 Total: Rp${totalHarga.toLocaleString("id-ID")}%0A📝 Catatan: ${catatan}%0A💳 Metode: ${metode}%0A✅ Bukti: ${uploadUrl}`;
+      const pesan = `Halo Admin, saya ingin order:%0A🧾 ID Order: ${idOrder}%0A👤 Nama: ${nama}%0A📱 Telegram: @${telegram}%0A📦 Produk: ${produk}%0A🔢 Jumlah: ${jumlah}%0A💰 Total: Rp${totalHarga.toLocaleString("id-ID")}%0A📝 Catatan: ${catatan}%0A💳 Metode: ${metode}`;
       window.open(`https://t.me/${telegramAdmin}?text=${pesan}`, "_blank");
     });
   </script>
 </body>
-          </html>
-  
+</html>
